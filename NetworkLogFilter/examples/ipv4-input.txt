@@ -1,0 +1,10 @@
+192.168.0.5 - GET /
+10.0.0.1 - POST /login
+192.168.1.256 - INVALID
+invalid.ip - CORRUPTED
+ - EMPTY
+192.168.0.200 - GET /api
+192.168.0.50 - GET /
+192.168.0.31 - GET /
+192.168.0.42 - GET /
+192.168.0.156 - GET /

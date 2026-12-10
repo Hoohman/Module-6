@@ -54,6 +54,8 @@ services:
     command: ["./NetworkLogFilter"]
     environment:
       RECEIVER_HOST: receiver
+    volumes:
+      - ./NetworkLogFilter/examples:/input:ro
     depends_on:
       receiver:
         condition: service_healthy

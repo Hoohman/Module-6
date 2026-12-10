@@ -131,6 +131,11 @@ std::optional<uint32_t> parse_ipv4(std::string_view line) {
     return result;
 }
 
+FilterResult evaluate_log_line(std::string_view line, const IFilter& filter) {
+    const auto parsed_ip = parse_ipv4(line.substr(0, line.find(' ')));
+    return {parsed_ip, parsed_ip && filter.match(*parsed_ip)};
+}
+
 std::optional<std::pair<uint32_t, uint32_t>>
 parse_cidr(std::string_view value) {
     size_t slash = value.find('/');
@@ -197,16 +202,7 @@ parse_range(std::string_view value) {
 void process_buffer(std::span<const std::string> buffer, const IFilter& filter,
                     std::ostream& output) {
     for (const auto& line : buffer) {
-        size_t space = line.find(' ');
-        std::string_view ip_adr = std::string_view{line}.substr(0, space);
-
-        if (ip_adr.empty()) {
-            continue;
-        }
-
-        auto ip_opt = parse_ipv4(ip_adr);
-
-        if (ip_opt && filter.match(ip_opt.value())) {
+        if (evaluate_log_line(line, filter).accepted) {
             output << line << "\n";
         }
     }

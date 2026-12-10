@@ -4,10 +4,22 @@
 #include <boost/asio.hpp>
 #include <boost/json.hpp>
 #include <boost/uuid.hpp>
+#include <cstddef>
+#include <cstdint>
+#include <optional>
 #include <string>
+#include <variant>
 
 void tag_invoke(const boost::json::value_from_tag&, boost::json::value& jv,
                 const LogMessage& message);
+
+struct EventStats {
+    std::uint64_t total;
+    std::uint64_t success;
+    std::uint64_t error;
+};
+
+enum class SaveEventResult : std::uint8_t { confirmed, too_large, failed };
 
 class NetworkClient {
 public:
@@ -15,14 +27,24 @@ public:
                   const std::string& port);
 
     boost::asio::awaitable<bool> connect();
-    boost::asio::awaitable<bool> send_message(std::string source,
-                                              std::string payload);
+    boost::asio::awaitable<SaveEventResult>
+    save_event(std::string source, std::string status, boost::json::object payload);
+    boost::asio::awaitable<std::optional<boost::json::array>>
+    get_events(boost::json::object filters = {});
+    boost::asio::awaitable<std::optional<EventStats>> get_stats();
     void disconnect();
 
 private:
-    bool validate_ack(const boost::json::value& root, const std::string& id);
-    boost::asio::awaitable<bool> exchange_once(std::string request_data,
-                                               std::string message_id);
+    enum class ExchangeError : std::uint8_t { transport, invalid_response };
+    using ExchangeResult = std::variant<boost::json::object, ExchangeError>;
+
+    bool validate_ack(const boost::json::object& response,
+                      const std::string& id);
+    boost::asio::awaitable<ExchangeResult>
+    exchange(const std::string& request_data, std::size_t max_response_size);
+    boost::asio::awaitable<std::optional<boost::json::object>>
+    request_once(const boost::json::value& request,
+                 std::size_t max_response_size);
 
     static constexpr std::size_t kMaxAttempts = 3;
     boost::uuids::random_generator id_generator_;
