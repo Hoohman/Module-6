@@ -28,7 +28,7 @@ bool MessageStore::store(const IncomingMessage& message) {
 }
 
 std::vector<IncomingMessage>
-MessageStore::get_events(const EventFilters& filters) {
+MessageStore::get_events(const EventFilters& filters) const {
     pqxx::read_transaction tx(conn_);
     const auto result = tx.exec(
         R"sql(
@@ -62,7 +62,7 @@ MessageStore::get_events(const EventFilters& filters) {
     return events;
 }
 
-EventStats MessageStore::get_stats() {
+EventStats MessageStore::get_stats() const {
     pqxx::read_transaction tx(conn_);
 
     const auto result = tx.exec("SELECT COUNT(*), "

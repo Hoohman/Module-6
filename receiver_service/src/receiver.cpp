@@ -248,7 +248,7 @@ boost::json::object handle_save_event(const boost::json::object& request,
 }
 
 boost::json::object handle_get_events(const boost::json::object& request,
-                                      EventRepository& repository) {
+                                      const EventRepository& repository) {
     EventFilters filters;
     if (const auto* value = request.if_contains("filters")) {
         if (!value->is_object()) {

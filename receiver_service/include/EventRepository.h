@@ -27,6 +27,7 @@ class EventRepository {
 public:
     virtual ~EventRepository() = default;
     virtual bool store(const IncomingMessage& message) = 0;
-    virtual std::vector<IncomingMessage> get_events(const EventFilters& filters) = 0;
-    virtual EventStats get_stats() = 0;
+    virtual std::vector<IncomingMessage>
+    get_events(const EventFilters& filters) const = 0;
+    virtual EventStats get_stats() const = 0;
 };
