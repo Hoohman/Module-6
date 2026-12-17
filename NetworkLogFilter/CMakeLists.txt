@@ -4,6 +4,7 @@ target_include_directories(log_filter_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/inc
 add_executable(NetworkLogFilter src/main.cpp src/sender.cpp)
 target_link_libraries(NetworkLogFilter PRIVATE
     log_filter_lib
+    common
     Boost::json
     Boost::headers)
 

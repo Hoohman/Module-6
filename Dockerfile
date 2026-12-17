@@ -7,6 +7,7 @@ RUN apt-get update \
 
 WORKDIR /src
 COPY CMakeLists.txt ./
+COPY common/ ./common/
 COPY NetworkLogFilter/ ./NetworkLogFilter/
 COPY receiver_service/ ./receiver_service/
 RUN cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \

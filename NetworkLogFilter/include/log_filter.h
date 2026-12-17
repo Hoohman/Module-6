@@ -21,6 +21,11 @@ struct FilterRule {
     std::string value;
 };
 
+struct FilterResult {
+    std::optional<uint32_t> parsed_ip;
+    bool accepted;
+};
+
 class IFilter {
 public:
     virtual bool match(uint32_t ip) const = 0;
@@ -62,6 +67,7 @@ void process_stream(std::istream& input, std::ostream& output,
                     const IFilter& filter);
 
 std::optional<uint32_t> parse_ipv4(std::string_view line);
+FilterResult evaluate_log_line(std::string_view line, const IFilter& filter);
 
 std::optional<std::pair<uint32_t, uint32_t>> parse_cidr(std::string_view value);
 
