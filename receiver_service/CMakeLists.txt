@@ -7,6 +7,7 @@ endif()
 add_library(receiver_service STATIC src/receiver.cpp src/database/MessageStore.cpp)
 target_include_directories(receiver_service PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(receiver_service PUBLIC
+    common
     Boost::json
     Boost::headers
     libpqxx::pqxx)

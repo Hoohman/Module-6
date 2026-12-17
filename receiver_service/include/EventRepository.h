@@ -1,5 +1,6 @@
 #pragma once
 
+#include "EventStats.h"
 #include "IncomingMessage.h"
 #include <cstdint>
 #include <optional>
@@ -15,12 +16,6 @@ struct EventFilters {
     std::optional<std::string> source_service;
     std::int64_t limit = 20;
     std::int64_t offset = 0;
-};
-
-struct EventStats {
-    std::uint64_t total;
-    std::uint64_t success;
-    std::uint64_t error;
 };
 
 class EventRepository {

@@ -6,5 +6,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Boost 1.86 CONFIG REQUIRED COMPONENTS json)
 
+add_subdirectory(common)
 add_subdirectory(NetworkLogFilter)
 add_subdirectory(receiver_service)

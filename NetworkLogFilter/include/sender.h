@@ -1,5 +1,6 @@
 #pragma once
 
+#include "EventStats.h"
 #include "log_message.h"
 #include <boost/asio.hpp>
 #include <boost/json.hpp>
@@ -13,12 +14,6 @@
 void tag_invoke(const boost::json::value_from_tag&, boost::json::value& jv,
                 const LogMessage& message);
 
-struct EventStats {
-    std::uint64_t total;
-    std::uint64_t success;
-    std::uint64_t error;
-};
-
 enum class SaveEventResult : std::uint8_t { confirmed, too_large, failed };
 
 class NetworkClient {
@@ -28,7 +23,8 @@ public:
 
     boost::asio::awaitable<bool> connect();
     boost::asio::awaitable<SaveEventResult>
-    save_event(std::string source, std::string status, boost::json::object payload);
+    save_event(std::string source, std::string status,
+               boost::json::object payload);
     boost::asio::awaitable<std::optional<boost::json::array>>
     get_events(boost::json::object filters = {});
     boost::asio::awaitable<std::optional<EventStats>> get_stats();

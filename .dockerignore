@@ -1,6 +1,8 @@
 **
 !Dockerfile
 !CMakeLists.txt
+!common/
+!common/**
 !NetworkLogFilter/
 !NetworkLogFilter/**
 !receiver_service/
